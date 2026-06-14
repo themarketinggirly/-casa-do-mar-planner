@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa do Mar — Content Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #f5c842;
+    --ocean: #3b8fc4;
+    --teal: #2eb5a8;
+    --cream: #fdf8f0;
+    --coral: #e05a4e;
+    --white: #ffffff;
+    --soft-gray: #f0ece4;
+    --ink: #1a1a1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ─── BRUSHSTROKE HEADER ─── */
+  .site-header {
+    background: var(--navy);
+    padding: 28px 24px 20px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    bottom: -12px; left: 0; right: 0;
+    height: 28px;
+    background: var(--cream);
+    clip-path: ellipse(52% 100% at 50% 100%);
+  }
+  .site-header h1 {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--white);
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+  .site-header h1 span {
+    color: var(--gold);
+  }
+  .site-header .wave {
+    font-size: 1.4rem;
+    margin-top: 6px;
+    display: block;
+    color: var(--ocean);
+  }
+  .header-sub {
+    font-family: 'Caveat', cursive;
+    color: var(--teal);
+    font-size: 1.15rem;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* ─── WEEK TABS ─── */
+  .week-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 28px 20px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .week-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 3px solid var(--navy);
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+  }
+  .tab-btn:hover { background: var(--soft-gray); transform: translateY(-2px); }
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--gold);
+    box-shadow: 4px 4px 0 var(--gold);
+  }
+
+  /* ─── WEEK PANELS ─── */
+  .week-panel { display: none; padding: 0 16px 60px; max-width: 860px; margin: 0 auto; }
+  .week-panel.active { display: block; }
+
+  .week-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    color: var(--ocean);
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+  .week-label span {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 4px 16px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* ─── POST CARD ─── */
+  .post-card {
+    background: var(--white);
+    border: 3px solid var(--navy);
+    border-radius: 16px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--navy);
+    position: relative;
+  }
+
+  .post-card-header {
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2.5px dashed var(--navy);
+    flex-wrap: wrap;
+  }
+  .post-day {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.05rem;
+    color: var(--white);
+    background: var(--navy);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+  .post-title {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    flex: 1;
+    min-width: 160px;
+  }
+  .post-type-badge {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .type-video { background: var(--coral); color: var(--white); }
+  .type-carousel { background: var(--teal); color: var(--white); }
+
+  /* ─── UPLOAD ZONE ─── */
+  .upload-section {
+    padding: 16px 18px;
+    border-bottom: 2.5px dashed var(--navy);
+  }
+  .upload-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .upload-box {
+    flex: 1;
+    min-width: 100px;
+    max-width: 180px;
+    aspect-ratio: 9/16;
+    border: 2.5px dashed var(--ocean);
+    border-radius: 12px;
+    background: var(--soft-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-box:hover { border-color: var(--navy); background: #e8f4fb; transform: scale(1.02); }
+  .upload-box.has-image { border-style: solid; border-color: var(--teal); }
+
+  .upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .upload-box .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .upload-box .placeholder svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--ocean);
+  }
+  .upload-box .placeholder span {
+    font-family: 'Caveat', cursive;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ocean);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .upload-box .slide-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.7rem;
+    color: var(--navy);
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    background: rgba(255,255,255,0.85);
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+  .upload-box .preview-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: none;
+  }
+  .upload-box.has-image .preview-img { display: block; }
+  .upload-box.has-image .placeholder { display: none; }
+  .remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--coral);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    z-index: 10;
+  }
+  .upload-box.has-image .remove-btn { display: flex; }
+
+  /* ─── STATUS INDICATOR ─── */
+  .status-pill {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .status-empty { background: #ffe8e6; color: var(--coral); }
+  .status-partial { background: #fff3cd; color: #a07800; }
+  .status-done { background: #d4f4e8; color: #1a7a50; }
+
+  /* ─── DESCRIPTION ─── */
+  .post-description {
+    padding: 16px 18px;
+  }
+  .desc-toggle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ocean);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .desc-toggle .arrow { transition: transform 0.2s; display: inline-block; }
+  .desc-toggle.open .arrow { transform: rotate(90deg); }
+
+  .desc-content {
+    display: none;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #333;
+  }
+  .desc-content.visible { display: block; }
+
+  .desc-content .hook {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+  .desc-content .hook-text {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .desc-content .section-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin: 10px 0 4px;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 1px;
+  }
+  .desc-content ul {
+    padding-left: 18px;
+    margin: 4px 0 10px;
+  }
+  .desc-content ul li { margin-bottom: 3px; }
+
+  .slide-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .slide-chip {
+    background: var(--soft-gray);
+    border: 1.5px solid var(--navy);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .caption-box {
+    background: var(--soft-gray);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: #444;
+    white-space: pre-line;
+  }
+
+  .cta-chip {
+    display: inline-block;
+    background: var(--coral);
+    color: var(--white);
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .hashtags {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--ocean);
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  /* ─── NOTES FIELD ─── */
+  .notes-area {
+    padding: 0 18px 16px;
+  }
+  .notes-area textarea {
+    width: 100%;
+    min-height: 64px;
+    border: 2px dashed var(--navy);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--navy);
+    background: var(--cream);
+    resize: vertical;
+    outline: none;
+  }
+  .notes-area textarea:focus { border-color: var(--teal); }
+  .notes-area label {
+    display: block;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.78rem;
+    color: var(--navy);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar-wrap {
+    background: var(--soft-gray);
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+    margin: 12px 0 4px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--ocean));
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-family: 'Caveat', cursive;
+    font-size: 0.85rem;
+    color: var(--navy);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* ─── OVERALL PROGRESS ─── */
+  .overall-progress {
+    background: var(--navy);
+    margin: 0 16px 28px;
+    border-radius: 16px;
+    padding: 18px 22px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 5px 5px 0 var(--gold);
+  }
+  .overall-progress h3 {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .overall-progress .progress-bar-wrap {
+    background: rgba(255,255,255,0.15);
+    height: 14px;
+  }
+  .overall-progress .progress-bar {
+    background: linear-gradient(90deg, var(--gold), var(--coral));
+  }
+  .overall-progress .progress-label { color: var(--cream); }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.9rem;
+    color: var(--navy);
+    opacity: 0.5;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .upload-box { min-width: 80px; max-width: 120px; }
+    .post-card-header { gap: 8px; }
+  }
+
+  /* brushstroke accent behind section titles */
+  .brushstroke-accent {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+  }
+  .brushstroke-accent::after {
+    content: '';
+    position: absolute;
+    left: -4px; right: -4px;
+    bottom: 2px;
+    height: 8px;
+    background: var(--gold);
+    opacity: 0.5;
+    border-radius: 4px;
+    z-index: -1;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>CASA DO MAR <span>🌊</span><br>Content Planner</h1>
+  <p class="header-sub">Your 4-Week Social Media Tracker</p>
+  <span class="wave">~ ~ ~</span>
+</header>
+
+<!-- Overall Progress -->
+<div style="padding: 24px 16px 0; max-width: 860px; margin: 0 auto;">
+  <div class="overall-progress">
+    <h3>✨ Overall Progress</h3>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="overall-bar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="overall-label">0 of 12 posts uploaded</div>
+  </div>
+</div>
+
+<!-- Week Tabs -->
+<div class="week-tabs">
+  <button class="tab-btn active" onclick="switchWeek(1)">Week 1</button>
+  <button class="tab-btn" onclick="switchWeek(2)">Week 2</button>
+  <button class="tab-btn" onclick="switchWeek(3)">Week 3</button>
+  <button class="tab-btn" onclick="switchWeek(4)">Week 4</button>
+</div>
+
+<!-- ═══════════════ WEEK 1 ═══════════════ -->
+<div class="week-panel active" id="week-1">
+  <p class="week-label"><span>WEEK 1 — MON / WED / FRI</span></p>
+
+  <!-- MON VIDEO -->
+  <div class="post-card" id="card-w1-mon">
+    <div class="post-card-header">
+      <div class="post-day">MON</div>
+      <div class="post-title">"Let's Make Art Together"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w1-mon">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w1-mon">
+        <div class="upload-box" id="box-w1-mon-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w1-mon', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w1-mon', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook (First 3 Seconds):</div>
+        <div class="hook-text">"What happens when volunteers and students create together?"</div>
+        <div class="section-label">Scenes</div>
+        <ul><li>Painting the streets</li><li>Kids laughing</li><li>Volunteers painting alongside students</li><li>Finished artwork</li><li>Community members walking through</li></ul>
+        <div class="section-label">Voiceover</div>
+        <p style="margin-bottom:8px">"At Casa do Mar, learning happens far beyond the classroom. Through art, creativity, and collaboration, volunteers and students build connections that transcend language and culture."</p>
+        <div class="cta-chip">✨ Join us in Rio and help create something bigger than yourself.</div>
+        <div class="section-label">Caption</div>
+        <div class="caption-box">🎨 Every brushstroke tells a story.
+
+At Casa do Mar, volunteers and students come together to transform spaces, build friendships, and strengthen community through creativity.
+
+Come teach, learn, create, and connect in one of Rio's most vibrant communities.
+
+📍Vidigal, Rio de Janeiro
+🌎 TEFL Opportunities Available</div>
+        <div class="hashtags">#VolunteerBrazil #CasaDoMar #TeachAbroad #VolunteerRio</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- WED CAROUSEL -->
+  <div class="post-card" id="card-w1-wed">
+    <div class="post-card-header">
+      <div class="post-day">WED</div>
+      <div class="post-title">"Why Volunteers Love Climbing in Rio"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w1-wed">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Not Your Average Experience</span>
+        <span class="slide-chip">S2: Morning: English Classes</span>
+        <span class="slide-chip">S3: Afternoon: Community</span>
+        <span class="slide-chip">S4: Weekend: Climbing</span>
+        <span class="slide-chip">S5: Views You'll Never Forget</span>
+        <span class="slide-chip">S6: Friendships That Last</span>
+        <span class="slide-chip">S7: Ready For Adventure?</span>
+      </div>
+      <div class="upload-grid" id="grid-w1-wed">
+        <!-- 7 slides generated by JS -->
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="section-label">Caption</div>
+        <div class="caption-box">Imagine spending your mornings helping students build confidence through English and your weekends exploring Rio's incredible climbing culture.
+
+At Casa do Mar, volunteers become part of a global community while gaining hands-on teaching experience.
+
+🧗 Adventure
+📚 Education
+🌎 Cultural Exchange
+
+Applications open now.</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- FRI VIDEO -->
+  <div class="post-card" id="card-w1-fri">
+    <div class="post-card-header">
+      <div class="post-day">FRI</div>
+      <div class="post-title">"Get TEFL Certified & Change Lives"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w1-fri">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w1-fri">
+        <div class="upload-box" id="box-w1-fri-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w1-fri', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w1-fri', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook:</div>
+        <div class="hook-text">"What if your next adventure could also launch your career?"</div>
+        <div class="section-label">Scenes</div>
+        <ul><li>Classroom moments</li><li>Volunteers teaching</li><li>Students participating</li><li>Hostel life</li><li>Rio scenery</li></ul>
+        <div class="section-label">Highlights</div>
+        <ul><li>✓ TEFL Certification Opportunity</li><li>✓ International Teaching Experience</li><li>✓ Community Impact</li><li>✓ Live in Rio de Janeiro</li><li>✓ Join a Global Volunteer Network</li></ul>
+        <div class="cta-chip">Apply today and start your journey.</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ WEEK 2 ═══════════════ -->
+<div class="week-panel" id="week-2">
+  <p class="week-label"><span>WEEK 2 — TUE / THU / SAT</span></p>
+
+  <!-- TUE CAROUSEL -->
+  <div class="post-card" id="card-w2-tue">
+    <div class="post-card-header">
+      <div class="post-day">TUE</div>
+      <div class="post-title">"Inside Volunteer Life at Casa do Mar"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w2-tue">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Wake Up in Vidigal</span>
+        <span class="slide-chip">S2: Coffee with Volunteers</span>
+        <span class="slide-chip">S3: Lesson Planning</span>
+        <span class="slide-chip">S4: English Classes</span>
+        <span class="slide-chip">S5: Lunch in the Community</span>
+        <span class="slide-chip">S6: Sunset at the Beach</span>
+        <span class="slide-chip">S7: Family Dinner at Hostel</span>
+      </div>
+      <div class="upload-grid" id="grid-w2-tue"></div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="section-label">Caption</div>
+        <div class="caption-box">More than a volunteer program.
+More than a hostel.
+
+A community.
+
+Casa do Mar hosts 10–15 international volunteers who live, learn, and grow together while helping provide free English education to students across Rio.</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- THU VIDEO -->
+  <div class="post-card" id="card-w2-thu">
+    <div class="post-card-header">
+      <div class="post-day">THU</div>
+      <div class="post-title">"Why English Matters"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w2-thu">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w2-thu">
+        <div class="upload-box" id="box-w2-thu-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w2-thu', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w2-thu', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook:</div>
+        <div class="hook-text">"English isn't just a language. It's opportunity."</div>
+        <div class="section-label">Talking Points</div>
+        <ul><li>Free education</li><li>Small classes</li><li>Personalized support</li><li>Confidence building</li><li>Global opportunities</li></ul>
+        <div class="section-label">Highlights</div>
+        <ul><li>120 students served</li><li>Multiple teaching locations</li><li>Local teachers + international volunteers</li></ul>
+        <div class="cta-chip">Join our mission to expand access to education.</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- SAT CAROUSEL -->
+  <div class="post-card" id="card-w2-sat">
+    <div class="post-card-header">
+      <div class="post-day">SAT</div>
+      <div class="post-title">"5 Reasons To Volunteer At Casa Do Mar"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w2-sat">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Gain TEFL Experience</span>
+        <span class="slide-chip">S2: Live in Rio</span>
+        <span class="slide-chip">S3: Global Community</span>
+        <span class="slide-chip">S4: Support Free Education</span>
+        <span class="slide-chip">S5: Lifelong Memories</span>
+        <span class="slide-chip">S6: Your Adventure Starts Here</span>
+      </div>
+      <div class="upload-grid" id="grid-w2-sat"></div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="section-label">Final Slide</div>
+        <p style="margin-bottom:8px">Your Adventure Starts Here</p>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ WEEK 3 ═══════════════ -->
+<div class="week-panel" id="week-3">
+  <p class="week-label"><span>WEEK 3 — MON / WED / FRI</span></p>
+
+  <!-- MON VIDEO -->
+  <div class="post-card" id="card-w3-mon">
+    <div class="post-card-header">
+      <div class="post-day">MON</div>
+      <div class="post-title">"A Student's Perspective"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w3-mon">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w3-mon">
+        <div class="upload-box" id="box-w3-mon-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w3-mon', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w3-mon', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook:</div>
+        <div class="hook-text">"This is why we do what we do."</div>
+        <div class="section-label">Follow One Student Through</div>
+        <ul><li>Walking to class</li><li>Learning English</li><li>Activities</li><li>Interactions with volunteers</li></ul>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- WED CAROUSEL -->
+  <div class="post-card" id="card-w3-wed">
+    <div class="post-card-header">
+      <div class="post-day">WED</div>
+      <div class="post-title">"Meet The Volunteers"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w3-wed">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Country</span>
+        <span class="slide-chip">S2: Occupation</span>
+        <span class="slide-chip">S3: Why They Joined</span>
+        <span class="slide-chip">S4: Favorite Memory</span>
+        <span class="slide-chip">S5: "You Could Be Next"</span>
+      </div>
+      <div class="upload-grid" id="grid-w3-wed"></div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <p>Feature individual volunteer stories — country, occupation, why they joined, and favorite Casa do Mar memory.</p>
+        <div class="cta-chip">"You could be next."</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- FRI VIDEO -->
+  <div class="post-card" id="card-w3-fri">
+    <div class="post-card-header">
+      <div class="post-day">FRI</div>
+      <div class="post-title">"48 Hours in Rio as a Casa do Mar Volunteer"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w3-fri">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w3-fri">
+        <div class="upload-box" id="box-w3-fri-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w3-fri', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w3-fri', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook:</div>
+        <div class="hook-text">"This isn't a vacation. It's something much bigger."</div>
+        <div class="section-label">Fast-Paced Reel Includes</div>
+        <ul><li>Hostel</li><li>Teaching</li><li>Art projects</li><li>Climbing</li><li>Beach</li><li>Community</li></ul>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ WEEK 4 ═══════════════ -->
+<div class="week-panel" id="week-4">
+  <p class="week-label"><span>WEEK 4 — TUE / THU / SAT</span></p>
+
+  <!-- TUE CAROUSEL -->
+  <div class="post-card" id="card-w4-tue">
+    <div class="post-card-header">
+      <div class="post-day">TUE</div>
+      <div class="post-title">"What Makes Casa Do Mar Different?"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w4-tue">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Free Education</span>
+        <span class="slide-chip">S2: Small Class Sizes (1:3)</span>
+        <span class="slide-chip">S3: Cultural Exchange</span>
+        <span class="slide-chip">S4: Volunteer Residency</span>
+        <span class="slide-chip">S5: Community Impact</span>
+        <span class="slide-chip">S6: Local Leadership</span>
+      </div>
+      <div class="upload-grid" id="grid-w4-tue"></div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <p>Each slide highlights one key differentiator of the Casa do Mar program — from free education and small class ratios to cultural exchange, volunteer residency, community impact, and local leadership.</p>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- THU VIDEO -->
+  <div class="post-card" id="card-w4-thu">
+    <div class="post-card-header">
+      <div class="post-day">THU</div>
+      <div class="post-title">"The Connections You Can't Find Anywhere Else"</div>
+      <span class="post-type-badge type-video">🎥 Reel</span>
+      <span class="status-pill status-empty" id="status-w4-thu">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="upload-grid" id="grid-w4-thu">
+        <div class="upload-box" id="box-w4-thu-0">
+          <span class="slide-label">Reel</span>
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Reel</span>
+          </div>
+          <img class="preview-img" alt="preview">
+          <button class="remove-btn" onclick="removeImage('w4-thu', 0)">✕</button>
+          <input type="file" accept="image/*,video/*" onchange="handleUpload(this, 'w4-thu', 0)">
+        </div>
+      </div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="hook">Hook:</div>
+        <div class="hook-text">"Some of the most important lessons aren't taught in a classroom."</div>
+        <div class="section-label">Focus (Use Your Photo Series)</div>
+        <ul><li>Students teaching volunteers Portuguese</li><li>Shared meals</li><li>Art projects</li><li>Community celebrations</li><li>Everyday moments</li></ul>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+
+  <!-- SAT CAROUSEL -->
+  <div class="post-card" id="card-w4-sat">
+    <div class="post-card-header">
+      <div class="post-day">SAT</div>
+      <div class="post-title">"Ready To Join Us?"</div>
+      <span class="post-type-badge type-carousel">📱 Carousel</span>
+      <span class="status-pill status-empty" id="status-w4-sat">Empty</span>
+    </div>
+    <div class="upload-section">
+      <div class="slide-breakdown">
+        <span class="slide-chip">S1: Teach</span>
+        <span class="slide-chip">S2: Learn</span>
+        <span class="slide-chip">S3: Explore</span>
+        <span class="slide-chip">S4: Connect</span>
+        <span class="slide-chip">S5: Get TEFL Certified</span>
+        <span class="slide-chip">S6: Live in Rio</span>
+        <span class="slide-chip">S7: Apply Today</span>
+      </div>
+      <div class="upload-grid" id="grid-w4-sat"></div>
+    </div>
+    <div class="post-description">
+      <button class="desc-toggle" onclick="toggleDesc(this)"><span class="arrow">▶</span> View Post Details</button>
+      <div class="desc-content">
+        <div class="section-label">Caption</div>
+        <div class="caption-box">Join a community dedicated to expanding access to education while experiencing the culture, beauty, and energy of Rio de Janeiro.
+
+📍 Vidigal, Rio
+🌎 International Volunteers Welcome
+📚 TEFL Certification Opportunities
+❤️ Make A Lasting Impact</div>
+        <div class="hashtags">#TeachAbroad #VolunteerBrazil #CasaDoMar #TEFL #RioDeJaneiro #CulturalExchange #VolunteerAbroad #Vidigal #CommunityEducation</div>
+      </div>
+    </div>
+    <div class="notes-area">
+      <label>📝 Notes</label>
+      <textarea placeholder="Add your notes here..."></textarea>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">Casa do Mar 🌊 Content Planner</footer>
+
+<script>
+// ─── CAROUSEL GRID BUILDER ───
+const carouselConfigs = {
+  'w1-wed': { count: 7, labels: ['Not Your Average Experience','Morning: English Classes','Afternoon: Community','Weekend: Climbing','Views You\'ll Never Forget','Friendships That Last','Ready For Adventure?'] },
+  'w2-tue': { count: 7, labels: ['Wake Up in Vidigal','Coffee with Volunteers','Lesson Planning','English Classes','Lunch in the Community','Sunset at the Beach','Family Dinner at Hostel'] },
+  'w2-sat': { count: 6, labels: ['Gain TEFL Experience','Live in Rio','Global Community','Support Free Education','Lifelong Memories','Your Adventure Starts Here'] },
+  'w3-wed': { count: 5, labels: ['Country','Occupation','Why They Joined','Favorite Memory','You Could Be Next'] },
+  'w4-tue': { count: 6, labels: ['Free Education','Small Class Sizes','Cultural Exchange','Volunteer Residency','Community Impact','Local Leadership'] },
+  'w4-sat': { count: 7, labels: ['Teach','Learn','Explore','Connect','Get TEFL Certified','Live in Rio','Apply Today'] },
+};
+
+function buildCarouselGrid(id, count, labels) {
+  const grid = document.getElementById('grid-' + id);
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const box = document.createElement('div');
+    box.className = 'upload-box';
+    box.id = 'box-' + id + '-' + i;
+    const slideNum = i + 1;
+    box.innerHTML = `
+      <span class="slide-label">S${slideNum}</span>
+      <div class="placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Slide ${slideNum}</span>
+      </div>
+      <img class="preview-img" alt="preview">
+      <button class="remove-btn" onclick="removeImage('${id}', ${i})">✕</button>
+      <input type="file" accept="image/*" onchange="handleUpload(this, '${id}', ${i})">
+    `;
+    grid.appendChild(box);
+  }
+}
+
+Object.entries(carouselConfigs).forEach(([id, cfg]) => {
+  buildCarouselGrid(id, cfg.count, cfg.labels);
+});
+
+// ─── UPLOAD TRACKING ───
+const uploadState = {};
+
+function handleUpload(input, cardId, idx) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const box = document.getElementById('box-' + cardId + '-' + idx);
+    const img = box.querySelector('.preview-img');
+    img.src = e.target.result;
+    box.classList.add('has-image');
+    if (!uploadState[cardId]) uploadState[cardId] = {};
+    uploadState[cardId][idx] = true;
+    updateStatus(cardId);
+    updateOverall();
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeImage(cardId, idx) {
+  const box = document.getElementById('box-' + cardId + '-' + idx);
+  const img = box.querySelector('.preview-img');
+  img.src = '';
+  box.classList.remove('has-image');
+  const fileInput = box.querySelector('input[type="file"]');
+  fileInput.value = '';
+  if (uploadState[cardId]) delete uploadState[cardId][idx];
+  updateStatus(cardId);
+  updateOverall();
+}
+
+function getSlotCount(cardId) {
+  const grid = document.getElementById('grid-' + cardId);
+  return grid ? grid.querySelectorAll('.upload-box').length : 1;
+}
+
+function getUploadedCount(cardId) {
+  if (!uploadState[cardId]) return 0;
+  return Object.keys(uploadState[cardId]).length;
+}
+
+function updateStatus(cardId) {
+  const pill = document.getElementById('status-' + cardId);
+  if (!pill) return;
+  const total = getSlotCount(cardId);
+  const done = getUploadedCount(cardId);
+  if (done === 0) {
+    pill.textContent = 'Empty';
+    pill.className = 'status-pill status-empty';
+  } else if (done < total) {
+    pill.textContent = `${done}/${total} Uploaded`;
+    pill.className = 'status-pill status-partial';
+  } else {
+    pill.textContent = '✓ Ready';
+    pill.className = 'status-pill status-done';
+  }
+}
+
+const allCards = ['w1-mon','w1-wed','w1-fri','w2-tue','w2-thu','w2-sat','w3-mon','w3-wed','w3-fri','w4-tue','w4-thu','w4-sat'];
+
+function updateOverall() {
+  let readyCount = 0;
+  allCards.forEach(id => {
+    const total = getSlotCount(id);
+    const done = getUploadedCount(id);
+    if (done >= total && total > 0 && done > 0) readyCount++;
+  });
+  const pct = Math.round((readyCount / allCards.length) * 100);
+  document.getElementById('overall-bar').style.width = pct + '%';
+  document.getElementById('overall-label').textContent = `${readyCount} of ${allCards.length} posts ready`;
+}
+
+// ─── WEEK TABS ───
+function switchWeek(n) {
+  document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('week-' + n).classList.add('active');
+  document.querySelectorAll('.tab-btn')[n - 1].classList.add('active');
+}
+
+// ─── DESCRIPTION TOGGLE ───
+function toggleDesc(btn) {
+  btn.classList.toggle('open');
+  const content = btn.nextElementSibling;
+  content.classList.toggle('visible');
+}
+</script>
+</body>
+</html>
